@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>{{ check_name }} status</title></head>
+<body class="theme-{{ theme }}">
+<h1>{{ check_name }}</h1>
+<table>
+  <tr><th>Check</th><th>Status</th><th>Message</th><th>Tags</th></tr>
+{% for sc in service_checks %}
+  <tr>
+    <td>{{ sc.name }}</td>
+    <td>{{ sc.status | status_badge }}</td>
+    <td>{{ sc.message | nl2br }}</td>
+    <td>{{ sc.tags | join(", ") }}</td>
+  </tr>
+{% endfor %}
+</table>
+</body>
+</html>

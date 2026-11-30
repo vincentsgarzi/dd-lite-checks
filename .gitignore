@@ -1,0 +1,10 @@
+.venv/
+.venv-tools/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+report.html
+.factory/settings.local.json

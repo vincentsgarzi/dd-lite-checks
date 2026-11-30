@@ -1,0 +1,12 @@
+init_config:
+  theme: light
+
+instances:
+  - url: http://localhost:8126/healthz
+    timeout: 5
+    expected_status: 200
+    content_match: '"status":"ok"'
+    retries: 2
+    tags:
+      - "service:dd-lite-collector"
+      - "env:dev"
