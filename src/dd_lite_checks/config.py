@@ -17,7 +17,10 @@ def load_config(path: str) -> Dict[str, Any]:
 
 
 def parse_config(text: str) -> Dict[str, Any]:
-    data = yaml.load(text, Loader=yaml.FullLoader)
+    try:
+        data = yaml.safe_load(text)
+    except yaml.YAMLError as exc:
+        raise ConfigError(f"invalid YAML: {exc}") from exc
     if not isinstance(data, dict):
         raise ConfigError("config must be a mapping")
     instances = data.get("instances")
