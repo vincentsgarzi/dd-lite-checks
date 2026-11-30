@@ -20,7 +20,7 @@ def build_session(retries: int, backoff_factor: float) -> requests.Session:
         total=retries,
         backoff_factor=backoff_factor,
         status_forcelist=RETRY_STATUSES,
-        method_whitelist=RETRY_METHODS,
+        allowed_methods=RETRY_METHODS,
         raise_on_status=False,
     )
     session = requests.Session()
