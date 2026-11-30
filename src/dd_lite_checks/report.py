@@ -4,15 +4,8 @@ from __future__ import annotations
 
 from typing import Any, Dict, Iterable
 
-from jinja2 import (
-    Environment,
-    Markup,
-    PackageLoader,
-    contextfilter,
-    escape,
-    evalcontextfilter,
-    select_autoescape,
-)
+from jinja2 import Environment, PackageLoader, pass_context, pass_eval_context, select_autoescape
+from markupsafe import Markup, escape
 
 from .base import ServiceCheck, Status
 
@@ -22,7 +15,7 @@ BADGE_COLORS = {
 }
 
 
-@evalcontextfilter
+@pass_eval_context
 def nl2br(eval_ctx, value: str):
     """Escape value and turn newlines into <br>, respecting autoescape."""
     escaped = escape(value) if eval_ctx.autoescape else value
@@ -30,7 +23,7 @@ def nl2br(eval_ctx, value: str):
     return Markup(result) if eval_ctx.autoescape else result
 
 
-@contextfilter
+@pass_context
 def status_badge(ctx, status: Status):
     """Render a colored badge using the report's theme from the template context."""
     colors = BADGE_COLORS.get(ctx.get("theme", "light"), BADGE_COLORS["light"])
